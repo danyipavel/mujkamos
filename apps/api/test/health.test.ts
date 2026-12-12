@@ -1,21 +1,16 @@
-import "reflect-metadata";
-import { Test } from "@nestjs/testing";
 import request from "supertest";
-import { afterAll, beforeAll, expect, it } from "vitest";
-import type { INestApplication } from "@nestjs/common";
-import { AppModule } from "../src/app.module.js";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createTestApp, dbUrl } from "./app.js";
 
-let app: INestApplication;
+describe.skipIf(!dbUrl)("health", () => {
+  let t: Awaited<ReturnType<typeof createTestApp>>;
+  beforeAll(async () => {
+    t = await createTestApp();
+  });
+  afterAll(() => t.app.close());
 
-beforeAll(async () => {
-  const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
-  app = mod.createNestApplication();
-  app.setGlobalPrefix("v1");
-  await app.init();
-});
-afterAll(() => app.close());
-
-it("GET /v1/health vrací ok", async () => {
-  const res = await request(app.getHttpServer()).get("/v1/health").expect(200);
-  expect(res.body.status).toBe("ok");
+  it("GET /v1/health vrací ok", async () => {
+    const res = await request(t.server).get("/v1/health").expect(200);
+    expect(res.body.status).toBe("ok");
+  });
 });

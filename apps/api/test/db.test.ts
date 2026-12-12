@@ -16,12 +16,12 @@ describe.skipIf(!url)("databáze", () => {
 
   beforeAll(async () => {
     ({ db, pool } = createDb(url));
-    await db.execute(sql`TRUNCATE users CASCADE`);
+    await db.execute(sql`TRUNCATE users, verifications CASCADE`);
   });
   afterAll(() => pool.end());
 
   async function createUser(email: string, nickname: string, lat: number, lng: number) {
-    const [u] = await db.insert(users).values({ email, birthDate: "1990-05-01", countryCode: "CZ" }).returning();
+    const [u] = await db.insert(users).values({ email: email.toLowerCase(), birthDate: "1990-05-01", countryCode: "CZ" }).returning();
     const cell = snapToCell(lat, lng);
     await db.insert(profiles).values({ userId: u!.id, nickname, city: "Praha", locationCell: { x: cell.lng, y: cell.lat }, languages: ["cs"] });
     return u!;
@@ -34,8 +34,14 @@ describe.skipIf(!url)("databáze", () => {
     expect(p!.locationCell).toEqual({ x: snapToCell(50.08712, 14.42101).lng, y: snapToCell(50.08712, 14.42101).lat });
   });
 
-  it("e-mail je unikátní bez ohledu na velikost písmen", async () => {
+  it("e-mail je unikátní a ukládá se jen malými písmeny", async () => {
     await expect(db.insert(users).values({ email: "jana@example.cz", birthDate: "1991-01-01", countryCode: "CZ" })).rejects.toThrow();
+    await expect(db.insert(users).values({ email: "Novy@Example.cz", birthDate: "1991-01-01", countryCode: "CZ" })).rejects.toThrow();
+  });
+
+  it("vyhledání podle e-mailu používá index", async () => {
+    const plan = await db.execute<{ "QUERY PLAN": string }>(sql`EXPLAIN SELECT id FROM users WHERE email = 'jana@example.cz'`);
+    expect(plan.rows.map((r) => r["QUERY PLAN"]).join("\n")).toContain("users_email_uq");
   });
 
   it("PostGIS spočítá vzdálenost mezi buňkami a ven jde jen pásmo", async () => {
