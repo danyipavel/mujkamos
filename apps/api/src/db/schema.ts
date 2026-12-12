@@ -6,7 +6,7 @@
 import { sql } from "drizzle-orm";
 import { v7 as uuidv7 } from "uuid";
 import {
-  boolean, char, date, geometry, index, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid,
+  boolean, char, check, date, geometry, index, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid,
 } from "drizzle-orm/pg-core";
 
 /**
@@ -42,7 +42,9 @@ export const users = pgTable(
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
     ...timestamps,
   },
-  (t) => [uniqueIndex("users_email_uq").on(sql`lower(${t.email})`)],
+  // E-mail se ukládá vždy malými písmeny; prostý unikátní index pak slouží i k vyhledávání
+  // (index nad lower(email) by dotaz `email = …` nepoužil a při milionu účtů by se četla celá tabulka).
+  (t) => [uniqueIndex("users_email_uq").on(t.email), check("users_email_lower_ck", sql`${t.email} = lower(${t.email})`)],
 );
 
 export const profiles = pgTable(
