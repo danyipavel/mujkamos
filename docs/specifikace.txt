@@ -1,0 +1,492 @@
+Kámoš – technická specifikace
+ · 
+Úvod a cíle produktu
+Kámoš (www.mujkamos.cz) je aplikace pro seznamování lidí za účelem přátelství a pro komunikaci mezi nimi. Běží na webu (desktop) a jako mobilní aplikace pro iOS a Android, od začátku pro celosvětový provoz. Placenou doplňkovou službou je pronájem kámoše jako doprovodu na hodinu a déle.
+Cíle:
+Pomoci lidem najít přátele podle zájmů, lokality a věku, ne romantické partnery.
+
+Bezpečné prostředí pro všechny věkové kategorie, s oddělenými prostory pro nezletilé a dospělé.
+
+Jeden účet na všech zařízeních; službu Doprovod si dospělý uživatel volitelně aktivuje.
+
+Provoz ve více zemích: vícejazyčnost, více měn, lokální právní požadavky.
+
+Udržitelný příjem z provize za Doprovod, později případně z prémiového členství.
+
+Mimo rozsah: seznamka pro romantické vztahy a jakékoli sexuální služby. Obojí podmínky užití výslovně zakazují.
+Role uživatelů
+Každý člověk má jeden účet; role se k němu přidávají podle věku, ověření a aktivovaných služeb.
+Role
+Kdo to je
+Co smí
+
+Návštěvník
+Nepřihlášený člověk na webu
+Prohlížet úvodní stránky, registrovat se
+
+Nezletilý uživatel (13–17 let)
+Registrovaný, věk ověřený odhadem nebo dokladem, u mladších než hranice dané země se souhlasem rodiče
+Profil, hledání a chat pouze s ověřenými vrstevníky (13–17), žádný Doprovod, omezená viditelnost polohy
+
+Dospělý uživatel (18+)
+Registrovaný dospělý
+Profil, hledání, chat, skupiny a akce s dospělými, objednání Doprovodu
+
+Rodič / zákonný zástupce
+Dospělý propojený s účtem nezletilého
+Udělit a odvolat souhlas, vidět nastavení soukromí dítěte (ne obsah zpráv), nahlásit problém
+
+Kámoš k pronájmu (poskytovatel)
+Dospělý s ověřenou identitou a schváleným profilem poskytovatele
+Nabízet Doprovod, spravovat kalendář a ceny, přijímat rezervace, dostávat výplaty
+
+Moderátor
+Člen týmu
+Řešit nahlášení, blokovat obsah a účty, schvalovat poskytovatele
+
+Podpora
+Člen týmu
+Řešit dotazy, reklamace a vratky
+
+Administrátor
+Člen týmu
+Konfigurace, správa rolí, země a jazyky, reporty
+
+Věkovou hranici 13 let a hranici souhlasu rodiče je potřeba potvrdit pro každou zemi (v ČR je hranice pro souhlas se zpracováním údajů 15 let, jinde v EU 13–16).
+Funkční požadavky
+Požadavky jsou seskupené podle modulů; priorita M = MVP, P = pozdější fáze.
+Účet a registrace
+(M) Registrace e-mailem, telefonem, přes Apple a Google; ověření e-mailu nebo SMS kódem.
+
+(M) Zadání data narození při registraci a zařazení do věkového prostoru (13–17, 18+).
+
+(M) Souhlas rodiče u uživatelů pod hranicí digitálního souhlasu dané země.
+
+(M) Přihlášení na více zařízeních, odhlášení všude, dvoufázové ověření (povinné pro poskytovatele a tým).
+
+(M) Smazání účtu a export vlastních dat.
+
+Profil
+(M) Jméno nebo přezdívka, fotky, krátké bio, zájmy (štítky), jazyky, přibližná lokalita (město).
+
+(M) Kontrola fotek před zveřejněním (automatická detekce nevhodného obsahu, u nezletilých i ruční).
+
+(M) Nastavení soukromí: kdo mě najde, kdo mi smí napsat.
+
+(P) Ověřený profil (selfie video + doklad) s odznakem.
+
+Hledání a seznamování
+(M) Návrhy kámošů podle zájmů, vzdálenosti, věkového prostoru a jazyka.
+
+(M) Filtry: vzdálenost, věk v rámci prostoru, zájmy, jazyk.
+
+(M) Žádost o přátelství; chat se otevře až po přijetí.
+
+(P) Skupiny podle zájmů a místní akce (setkání, sport, hry).
+
+Komunikace
+(M) Chat 1:1 v reálném čase, textové zprávy, fotky, emoji, stav přečtení.
+
+(M) Push notifikace (mobil) a webové notifikace (desktop), e-mailový souhrn.
+
+(P) Skupinové chaty, hlasové zprávy, videohovory.
+
+(P) Automatický překlad zpráv mezi jazyky.
+
+Bezpečnost pro uživatele
+(M) Blokování a nahlášení uživatele nebo zprávy jedním klepnutím.
+
+(M) Automatická kontrola zpráv na spam, podvody a obtěžování; u nezletilých přísnější pravidla.
+
+(M) Rady pro bezpečné první setkání.
+
+Doprovod (placená služba, jen 18+)
+(M2) Aktivace profilu poskytovatele: ověření identity, výpis z rejstříku trestů kde to jde, schválení moderátorem.
+
+(M2) Nabídka: typy aktivit (procházka, kino, výlet, jazyková konverzace…), hodinová sazba, minimální délka, oblast působení.
+
+(M2) Kalendář dostupnosti, rezervace na hodinu a déle, potvrzení poskytovatelem.
+
+(M2) Platba předem s úschovou, výplata poskytovateli po skončení schůzky.
+
+(M2) Zrušení podle storno podmínek, reklamace, spor.
+
+(M2) Hodnocení obou stran po schůzce.
+
+(M2) Bezpečnost během schůzky: odbavení (check-in), sdílení polohy s důvěryhodnou osobou, tlačítko SOS.
+
+M2 = druhá vlna MVP, viz fáze.
+Administrace
+(M) Fronta nahlášení a moderace, historie zásahů, odvolání.
+
+(M) Správa uživatelů, rolí a blokací.
+
+(M2) Správa poskytovatelů, rezervací, plateb, vratek.
+
+(M) Správa překladů, zemí a pravidel podle země.
+
+Nefunkční požadavky
+Cílové hodnoty platí pro MVP a lze je zpřísnit, až bude znám reálný provoz.
+Oblast
+Požadavek
+
+Dostupnost
+99,9 % měsíčně pro API a chat; plánované odstávky mimo špičku
+
+Výkon
+API odpověď do 300 ms (95. percentil), doručení zprávy do 1 s, načtení aplikace do 3 s na 4G
+
+Škálování
+Start na 10 000 aktivních uživatelů, architektura připravená na 1 milion bez přepisu
+
+Platformy
+Web: poslední 2 verze Chrome, Safari, Firefox, Edge; iOS 16+; Android 10+
+
+Přístupnost
+WCAG 2.2 úroveň AA (EU akt o přístupnosti platí od 6/2025)
+
+Vícejazyčnost
+Všechny texty v překladových souborech; start čeština a angličtina; podpora jazyků psaných zprava doleva; formáty data, času a čísel podle lokality
+
+Měny
+Ceny uložené v nejmenších jednotkách a ISO 4217 kódu měny; zobrazení v místní měně
+
+Časová pásma
+Vše ukládat v UTC, zobrazovat v pásmu uživatele; rezervace v pásmu místa schůzky
+
+Rezidence dat
+Data uživatelů z EU v datacentrech EU; možnost dalších regionů později
+
+Zálohy
+Denní zálohy databáze, obnova k libovolnému okamžiku za 7 dní, cílová doba obnovy 4 h
+
+Monitoring
+Logy, metriky a upozornění; sledování chyb v aplikacích
+
+Offline
+Mobilní aplikace zobrazí poslední zprávy bez připojení a odešle je po obnovení
+
+Architektura a technologie
+Doporučení: jeden kód v TypeScriptu pro web, mobil i server a backend jako modulární monolit. Malý tým tak udrží tři klienty a moduly lze později oddělit do samostatných služeb.
+Všichni klienti volají stejné API; platby, ověření identity a moderace běží u specializovaných poskytovatelů, takže citlivá data karet a dokladů neprochází našimi servery.
+Vrstva
+Doporučená technologie
+Proč
+
+Web (desktop)
+Next.js (React)
+SEO pro úvodní stránky, rychlý start, sdílení logiky s mobilem
+
+Mobil (iOS, Android)
+React Native s Expo
+Jeden kód pro obě platformy, aktualizace bez schvalování obchodu
+
+Sdílené balíčky
+Monorepo (pnpm + Turborepo): typy, API klient, překlady, validace
+Jedna definice pro všechny klienty
+
+Backend API
+Node.js, NestJS, REST + WebSocket
+Modulární struktura, jeden jazyk s klienty
+
+Databáze
+PostgreSQL s PostGIS
+Relační data, transakce u plateb, hledání podle vzdálenosti
+
+Cache a fronty
+Redis (cache, rozesílání chatu, fronty úloh)
+Chat v reálném čase a úlohy na pozadí
+
+Soubory
+Objektové úložiště (S3 kompatibilní) + CDN
+Fotky profilů a zpráv
+
+Platby
+Stripe Connect
+Tržiště s výplatami poskytovatelům, 135+ měn, KYC poskytovatelů
+
+Ověření identity
+Veriff, Onfido nebo Stripe Identity
+Doklad + selfie, celosvětové pokrytí
+
+Moderace obsahu
+Automatická detekce obrázků a textu (např. AWS Rekognition, Hive) + PhotoDNA pro CSAM
+Povinné u platformy s nezletilými
+
+Notifikace
+Firebase Cloud Messaging, APNs, transakční e-mail a SMS
+Push, e-mail, ověřovací kódy
+
+Hosting
+AWS nebo Google Cloud, region EU (Frankfurt), kontejnery
+Rezidence dat v EU, škálování
+
+CI/CD a monitoring
+GitHub Actions, Expo EAS, Sentry, OpenTelemetry
+Automatické nasazení a sledování chyb
+
+Moduly backendu: Identita a účty, Profily, Seznamování, Chat, Notifikace, Moderace, Doprovod (rezervace), Platby, Administrace. Každý modul vlastní své tabulky a ostatní s ním mluví jen přes jeho rozhraní nebo události.
+Alternativa: Flutter místo React Native, pokud tým Dart už zná; web by pak byl zvlášť nebo ve Flutter Web s horším SEO.
+Datový model
+Hlavní entity v PostgreSQL; všechny mají UUID, created_at a updated_at v UTC, citlivá pole jsou šifrovaná.
+Entita
+Klíčová pole
+Vazby
+
+User
+e-mail, telefon, datum narození, věkový prostor (minor/adult), země, jazyk, časové pásmo, stav (aktivní, blokovaný, smazaný)
+1:1 Profile, 1:N Device, Consent
+
+Profile
+přezdívka, bio, fotky, zájmy, jazyky, lokalita (bod PostGIS, zaokrouhlený), nastavení soukromí
+N:M Interest
+
+ParentalLink
+rodič, dítě, stav souhlasu, datum ověření
+User → User
+
+Consent
+typ (podmínky, GDPR, marketing, rodičovský), verze dokumentu, čas, IP
+N:1 User
+
+Verification
+typ (e-mail, telefon, věk, identita), poskytovatel, výsledek, čas
+N:1 User
+
+Friendship
+žadatel, příjemce, stav (čeká, přijato, odmítnuto)
+User ↔ User
+
+Block
+kdo blokuje, koho
+User → User
+
+Conversation
+typ (1:1, skupina), členové
+1:N Message
+
+Message
+odesílatel, text, přílohy, stav doručení, stav moderace
+N:1 Conversation
+
+Report
+nahlašovatel, cíl (uživatel, zpráva, fotka), důvod, stav, rozhodnutí, moderátor
+→ ModerationAction
+
+ProviderProfile
+stav schválení, aktivity, hodinová sazba, měna, minimální délka, oblast, účet Stripe
+1:1 User
+
+Availability
+poskytovatel, začátek, konec, opakování
+N:1 ProviderProfile
+
+Booking
+zákazník, poskytovatel, začátek, konec, místo, aktivita, cena, měna, stav
+1:N Payment, 1:2 Review
+
+Payment
+částka, měna, provize, ID u Stripe, stav (autorizováno, zaplaceno, vráceno, vyplaceno)
+N:1 Booking
+
+Review
+autor, hodnocený, hvězdičky 1–5, text, stav moderace
+N:1 Booking
+
+SafetyEvent
+rezervace, typ (check-in, SOS, sdílení polohy), poloha, čas
+N:1 Booking
+
+AuditLog
+aktér, akce, cíl, čas
+zásahy týmu a citlivé operace
+
+Stavy rezervace: requested → accepted → paid → in_progress → completed → paid_out, s větvemi declined, cancelled, disputed, refunded.
+Přehled API
+REST API s verzí v cestě (/v1), JSON, autentizace krátkodobým JWT tokenem a obnovovacím tokenem; chat a notifikace v reálném čase přes WebSocket. Specifikace v OpenAPI, z ní se generuje klient pro web i mobil.
+Oblast
+Hlavní endpointy
+
+Autentizace
+POST /v1/auth/register, POST /v1/auth/login, POST /v1/auth/refresh, POST /v1/auth/verify, POST /v1/auth/logout
+
+Účet
+GET/PATCH /v1/me, DELETE /v1/me, GET /v1/me/export, POST /v1/me/parental-consent
+
+Profily
+GET /v1/profiles/{id}, PATCH /v1/me/profile, POST /v1/me/photos
+
+Seznamování
+GET /v1/discover, POST /v1/friend-requests, POST /v1/friend-requests/{id}/accept, GET /v1/friends
+
+Chat
+GET /v1/conversations, GET /v1/conversations/{id}/messages, POST /v1/conversations/{id}/messages, WebSocket /v1/ws
+
+Bezpečnost
+POST /v1/blocks, POST /v1/reports
+
+Poskytovatel
+POST /v1/provider/apply, PATCH /v1/provider, PUT /v1/provider/availability, POST /v1/provider/payout-onboarding
+
+Doprovod
+GET /v1/companions (hledání), POST /v1/bookings, POST /v1/bookings/{id}/accept, POST /v1/bookings/{id}/cancel, POST /v1/bookings/{id}/check-in, POST /v1/bookings/{id}/sos, POST /v1/bookings/{id}/reviews
+
+Platby
+POST /v1/bookings/{id}/payment-intent, POST /v1/webhooks/stripe, POST /v1/webhooks/identity
+
+Administrace
+/v1/admin/reports, /v1/admin/users, /v1/admin/providers, /v1/admin/bookings, /v1/admin/refunds (jen role týmu)
+
+Všechny odpovědi respektují hlavičku Accept-Language; limity počtu požadavků na uživatele a IP chrání registraci, zprávy a hledání před zneužitím.
+Bezpečnost, ochrana nezletilých a soulad s předpisy
+Největší rizika projektu jsou kontakt dospělých s dětmi a zneužití Doprovodu k sexuálním službám; obě musí řešit architektura, ne jen podmínky užití. Právní body níže jsou technické shrnutí a před spuštěním je musí potvrdit právník.
+Ochrana nezletilých
+Oddělené věkové prostory: účet 13–17 nikdy neuvidí dospělého a dospělý nikdy neuvidí nezletilého, a to v hledání, chatu, skupinách i API. Vynucuje se na úrovni databázových dotazů.
+
+Ověření věku: při registraci datum narození, pro přechod do prostoru 18+ a pro poskytovatele odhad věku z selfie nebo doklad. Pod 13 let registrace není možná.
+
+Nezletilí: přesná poloha se nikdy nezobrazuje, profil je ve výchozím stavu neveřejný, fotky provádí ruční kontrola, zprávy procházejí přísnějším filtrem (výměna kontaktů, grooming vzorce).
+
+Detekce známého materiálu zneužívání dětí (PhotoDNA) u všech nahraných obrázků a postup hlášení orgánům (v USA NCMEC).
+
+Předpisy
+Předpis
+Co znamená pro Kámoše
+
+GDPR (EU)
+Právní základ pro každé zpracování, souhlas rodiče pod hranicí dané země (ČR 15 let), export a smazání dat, posouzení vlivu (DPIA), smlouvy se zpracovateli, pověřenec pro ochranu osobních údajů
+
+Akt o digitálních službách (DSA)
+Mechanismus nahlašování, odůvodnění zásahů, vnitřní odvolání, vysoká úroveň ochrany nezletilých, žádná cílená reklama na děti, transparentnost doporučování, ověření obchodníků na tržišti
+
+DAC7 (EU)
+Platforma hlásí finanční správě příjmy poskytovatelů služeb; sbírat daňové údaje poskytovatelů
+
+Ochrana spotřebitele
+Jasné ceny včetně poplatků, storno podmínky, informace před objednáním
+
+UK Online Safety Act
+Posouzení rizik pro děti a účinné ověření věku před vstupem na britský trh
+
+COPPA (USA)
+Pod 13 let nepřijímat; při vstupu do USA ověřit státní zákony o věku na sociálních sítích
+
+App Store a Google Play
+Pravidla pro seznamovací a sociální aplikace, moderace uživatelského obsahu, smazání účtu v aplikaci
+
+Země se spouštějí postupně; každá má v administraci konfiguraci (věkové hranice, povolené služby, měna, právní dokumenty) a Doprovod lze v dané zemi vypnout.
+Doprovod a právní rizika
+Slovo „escort“ v angličtině často označuje sexuální služby; doporučený název je např. „Kámoš na čas“ nebo „Companion“.
+
+Podmínky zakazují intimní a sexuální služby; filtr hledá v profilech a zprávách rizikové výrazy a nabídky plateb mimo platformu.
+
+Na začátku jen veřejná místa a aktivity z předem daného seznamu, žádné schůzky v soukromí.
+
+Poskytovatel je samostatná osoba, ne zaměstnanec; v některých zemích může potřebovat živnostenské oprávnění.
+
+Zvážit pojištění odpovědnosti platformy a úzkou spolupráci s policií při SOS.
+
+Technická bezpečnost
+TLS 1.3 všude, šifrování dat v klidu, citlivá pole (doklady, telefon) šifrovaná zvlášť; doklady neukládat, jen výsledek ověření od poskytovatele.
+
+Hesla Argon2id, dvoufázové ověření, rotace obnovovacích tokenů, detekce podezřelého přihlášení.
+
+Oprávnění podle rolí s nejmenšími právy, auditní log zásahů týmu.
+
+Ochrana proti OWASP Top 10, limity požadavků, CAPTCHA při registraci, penetrační test před spuštěním.
+
+Platební karty nikdy nepročázejí naším serverem (Stripe), což udrží PCI DSS na nejnižší úrovni.
+
+Platby a služba pronájmu kámoše
+Platby běží přes Stripe Connect jako tržiště: zákazník platí platformě, ta si strhne provizi a zbytek vyplatí poskytovateli po schůzce. Stripe za nás ověřuje poskytovatele pro výplaty (KYC), řeší silné ověření plateb (SCA) a měny.
+Průběh rezervace
+Zákazník vybere kámoše, aktivitu, termín a délku (minimálně 1 hodina).
+
+Poskytovatel žádost přijme nebo odmítne do stanovené doby, jinak propadne.
+
+Po přijetí se částka na kartě autorizuje (zablokuje), ne strhne.
+
+Při odbavení na místě schůzky (oba potvrdí v aplikaci) se platba strhne.
+
+Po skončení běží lhůta na reklamaci (např. 24 hodin); pak se peníze uvolní k výplatě.
+
+Obě strany se navzájem ohodnotí; hodnocení se zveřejní, až je odevzdají obě nebo uplyne lhůta.
+
+Autorizace karty platí jen omezenou dobu (u Stripe obvykle 7 dní), takže u vzdálenějších rezervací se platba strhne hned a při zrušení se vrací.
+Ceny, měny a provize
+Poskytovatel nastaví hodinovou sazbu v měně své země; zákazník vidí celkovou cenu včetně servisního poplatku předem.
+
+Provize platformy a servisní poplatek se nastavují v administraci podle země (výše je otevřená otázka).
+
+DPH z provize podle země zákazníka; faktury z platformy automaticky.
+
+Zrušení a spory
+Storno podmínky: zdarma do 24 hodin před schůzkou, později částečná úhrada poskytovateli; nedostavění poskytovatele = plná vratka a postih.
+
+Spor otevře zákazník nebo poskytovatel; rozhoduje podpora podle záznamu check-inu, zpráv a SOS událostí.
+
+Platba mimo platformu je zakázaná; výměna kontaktů před potvrzením rezervace se skrývá.
+
+Další možné příjmy (později)
+Prémiové členství pro dospělé (více filtrů, zvýraznění profilu). Při nákupu v mobilní aplikaci platí pravidla Apple a Google pro nákupy v aplikaci; Doprovod jako fyzická služba jim nepodléhá.
+
+MVP rozsah a fáze
+Doporučení: spustit nejdřív bezplatné seznamování pro dospělé v Česku a Slovensku, pak Doprovod, až potom nezletilé a další země. Každý krok přidává jedno velké riziko až ve chvíli, kdy je moderace ověřená na menším. Odhady délky počítají s týmem 3–4 vývojářů a jsou orientační.
+Fáze
+Obsah
+Podmínka přechodu dál
+Odhad
+
+0. Příprava
+Právní analýza (Doprovod, nezletilí, GDPR), návrh UX, monorepo, CI/CD, infrastruktura v EU
+Právní stanovisko, schválený design
+1–2 měsíce
+
+1. MVP – seznamování 18+
+Registrace, profil, hledání podle zájmů a vzdálenosti, žádosti o přátelství, chat 1:1, notifikace, blokování a nahlášení, moderace, administrace; web + iOS + Android; čeština, slovenština, angličtina
+Stabilní provoz, moderace zvládá frontu do 24 h
+4–5 měsíců
+
+2. Doprovod (M2)
+Profil poskytovatele, ověření identity, kalendář, rezervace, Stripe Connect, storno a spory, hodnocení, check-in a SOS
+Pilot s ~50 ověřenými poskytovateli v Praze bez vážného incidentu
+3 měsíce
+
+3. Nezletilí 13–17
+Oddělený věkový prostor, ověření věku, souhlas rodiče, přísnější moderace, PhotoDNA, DPIA
+Audit ochrany dětí
+2–3 měsíce
+
+4. Expanze
+Další jazyky a země EU, skupiny a akce, překlad zpráv, videohovory, prémiové členství
+Konfigurace právních pravidel pro každou novou zemi
+průběžně
+
+Před fází 1 je možné ověřit zájem jednoduchou stránkou na www.mujkamos.cz se sběrem e-mailů zájemců a budoucích poskytovatelů.
+Otevřené otázky
+Odpovědi na tyto otázky zpřesní rozsah, rozpočet a pořadí fází.
+Souhlasíš s pořadím: nejdřív dospělí, pak Doprovod, až potom nezletilí?
+
+Od jakého věku mají být uživatelé (13, 15, nebo 16 let)?
+
+Ve které zemi a jazycích se spouští jako první (ČR + SK?), a které země následují?
+
+Jak se má placená služba jmenovat a jaké aktivity smí být v nabídce?
+
+Jaká bude provize platformy a servisní poplatek (běžně 10–25 %)?
+
+Musí mít poskytovatel živnost, nebo bude platforma řešit daně a smlouvy jinak?
+
+Je založená firma, která bude provozovatelem a příjemcem plateb?
+
+Jaký je rozpočet a termín spuštění? Máte vývojáře, nebo se bude najímat tým či agentura?
+
+Existuje už design, logo nebo značka, nebo začínáme od nuly?
+
+Kdo bude moderovat obsah a v jaké době (24/7, nebo jen ve dne)?
+
+Je preferovaný cloud (AWS, Google Cloud, Azure) nebo technologie, kterou už znáte?
+
+Plánujete prémiové členství, nebo jen provizi z Doprovodu?
+
+
