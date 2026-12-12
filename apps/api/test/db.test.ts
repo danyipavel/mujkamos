@@ -16,12 +16,12 @@ describe.skipIf(!url)("databáze", () => {
 
   beforeAll(async () => {
     ({ db, pool } = createDb(url));
-    await db.execute(sql`TRUNCATE users CASCADE`);
+    await db.execute(sql`TRUNCATE users, verifications CASCADE`);
   });
   afterAll(() => pool.end());
 
   async function createUser(email: string, nickname: string, lat: number, lng: number) {
-    const [u] = await db.insert(users).values({ email, birthDate: "1990-05-01", countryCode: "CZ" }).returning();
+    const [u] = await db.insert(users).values({ email: email.toLowerCase(), birthDate: "1990-05-01", countryCode: "CZ" }).returning();
     const cell = snapToCell(lat, lng);
     await db.insert(profiles).values({ userId: u!.id, nickname, city: "Praha", locationCell: { x: cell.lng, y: cell.lat }, languages: ["cs"] });
     return u!;

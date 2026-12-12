@@ -19,3 +19,10 @@ export const RegisterRequest = z
     message: `Kámoš je jen pro lidi od ${MIN_AGE} let.`,
   });
 export type RegisterRequest = z.infer<typeof RegisterRequest>;
+
+/** Úprava nastavení účtu (ne profilu). */
+export const AccountUpdate = z
+  .object({ locale: Locale, timeZone: z.string().min(1).max(64) })
+  .partial()
+  .strict();
+export type AccountUpdate = z.infer<typeof AccountUpdate>;
