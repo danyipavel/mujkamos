@@ -1,5 +1,5 @@
 {
-  "id": "83791f54-5b4e-4d77-9385-f9586de0b523",
+  "id": "6d97d4e5-e22f-4681-a7a6-756220695dab",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -13,7 +13,7 @@
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
-          "default": "uuidv7()"
+          "default": "gen_random_uuid()"
         },
         "user_id": {
           "name": "user_id",
@@ -79,7 +79,7 @@
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
-          "default": "uuidv7()"
+          "default": "gen_random_uuid()"
         },
         "slug": {
           "name": "slug",
@@ -297,7 +297,7 @@
           "type": "uuid",
           "primaryKey": true,
           "notNull": true,
-          "default": "uuidv7()"
+          "default": "gen_random_uuid()"
         },
         "status": {
           "name": "status",

@@ -21,7 +21,7 @@ pnpm db:up                          # PostGIS, Valkey (Redis), Mailpit v Dockeru
 pnpm --filter @kamos/api db:migrate
 pnpm dev                            # API na :3001, web na :3000
 pnpm --filter @kamos/mobile start   # Expo
-pnpm turbo run build typecheck test
+pnpm turbo run build typecheck test   # s DATABASE_URL běží i testy proti databázi
 ```
 
 ## Zásady

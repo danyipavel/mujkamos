@@ -3,7 +3,7 @@ CREATE TYPE "public"."consent_type" AS ENUM('terms', 'privacy', 'marketing');-->
 CREATE TYPE "public"."gender" AS ENUM('woman', 'man', 'nonbinary', 'unspecified');--> statement-breakpoint
 CREATE TYPE "public"."user_status" AS ENUM('pending_verification', 'active', 'suspended', 'deleted');--> statement-breakpoint
 CREATE TABLE "consents" (
-	"id" uuid PRIMARY KEY DEFAULT uuidv7() NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"user_id" uuid NOT NULL,
 	"type" "consent_type" NOT NULL,
 	"document_version" text NOT NULL,
@@ -12,7 +12,7 @@ CREATE TABLE "consents" (
 );
 --> statement-breakpoint
 CREATE TABLE "interests" (
-	"id" uuid PRIMARY KEY DEFAULT uuidv7() NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"slug" text NOT NULL,
 	CONSTRAINT "interests_slug_unique" UNIQUE("slug")
 );
@@ -37,7 +37,7 @@ CREATE TABLE "profiles" (
 );
 --> statement-breakpoint
 CREATE TABLE "users" (
-	"id" uuid PRIMARY KEY DEFAULT uuidv7() NOT NULL,
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"status" "user_status" DEFAULT 'pending_verification' NOT NULL,
 	"email" text NOT NULL,
 	"email_verified_at" timestamp with time zone,

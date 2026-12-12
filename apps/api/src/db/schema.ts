@@ -4,9 +4,16 @@
  * Poloha se ukládá jen přichycená do mřížky ~1 km, nikdy přesně.
  */
 import { sql } from "drizzle-orm";
+import { v7 as uuidv7 } from "uuid";
 import {
   char, date, geometry, index, pgEnum, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid,
 } from "drizzle-orm/pg-core";
+
+/**
+ * Primární klíč: UUIDv7 generuje aplikace (časově řazené, dobré pro indexy).
+ * Výchozí hodnota v DB je jen pojistka pro ruční inserty; funguje na PostgreSQL 16 i 18.
+ */
+const id = () => uuid("id").primaryKey().defaultRandom().$defaultFn(() => uuidv7());
 
 const timestamps = {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -20,7 +27,7 @@ export const consentType = pgEnum("consent_type", ["terms", "privacy", "marketin
 export const users = pgTable(
   "users",
   {
-    id: uuid("id").primaryKey().default(sql`uuidv7()`),
+    id: id(),
     status: userStatus("status").notNull().default("pending_verification"),
     email: text("email").notNull(),
     emailVerifiedAt: timestamp("email_verified_at", { withTimezone: true }),
@@ -53,7 +60,7 @@ export const profiles = pgTable(
 );
 
 export const interests = pgTable("interests", {
-  id: uuid("id").primaryKey().default(sql`uuidv7()`),
+  id: id(),
   slug: text("slug").notNull().unique(),
 });
 
@@ -67,7 +74,7 @@ export const profileInterests = pgTable(
 );
 
 export const consents = pgTable("consents", {
-  id: uuid("id").primaryKey().default(sql`uuidv7()`),
+  id: id(),
   userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   type: consentType("type").notNull(),
   documentVersion: text("document_version").notNull(),
